@@ -1,1 +1,3 @@
-Welcome to the spruce wiki!
+Welcome to the Spruce wiki!
+
+* [[Methodology]]
