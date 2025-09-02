@@ -41,8 +41,17 @@ Provides an estimate of energy used for computation (EC2, OpenSearch, RDS) using
 
 Populates the column `energy_usage_kwh`.
 
+### ccf.PUE
+
+Applies a fixed ratio for [Power Usage_Effectiveness](https://en.wikipedia.org/wiki/Power_usage_effectiveness) to row for which energy usage has been estimated, following the approach used by the [Cloud Carbon Footprint](https://www.cloudcarbonfootprint.org/) project.
+See [CCF methodology](https://www.cloudcarbonfootprint.org/docs/methodology/#pue) for more details.
+
+Populates the column `power_usage_effectiveness`.
+
 ### electricitymaps.AverageCarbonIntensity
 
-Computes operational emissions based on the energy usage estimated by the preceding modules and average carbon intensity factors generated from [ElectricityMaps](https://www.electricitymaps.com/)' 2024 datasets.
+Computes operational emissions based on the energy usage estimated by the preceding modules and average carbon intensity factors generated from [ElectricityMaps](https://www.electricitymaps.com/)' 2024 datasets. Takes into account the column `power_usage_effectiveness` if present.
 
 Populates the columns `carbon_intensity` and `operational_emissions_co2eq_g`.
+
+`operational_emissions_co2eq_g` is equal to `energy_usage_kwh` * `carbon_intensity` * 'power_usage_effectiveness'.
