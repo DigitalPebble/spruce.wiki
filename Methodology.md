@@ -50,8 +50,14 @@ Populates the column `power_usage_effectiveness`.
 
 ### electricitymaps.AverageCarbonIntensity
 
-Computes operational emissions based on the energy usage estimated by the preceding modules and average carbon intensity factors generated from [ElectricityMaps](https://www.electricitymaps.com/)' 2024 datasets. Takes into account the column `power_usage_effectiveness` if present.
+Adds average carbon intensity factors generated from [ElectricityMaps](https://www.electricitymaps.com/)' 2024 datasets.
 
-Populates the columns `carbon_intensity` and `operational_emissions_co2eq_g`.
+Populates the columns `carbon_intensity`.
+
+### OperationalEmissions
+
+Computes operational emissions based on the energy usage, average carbon intensity factors and `power_usage_effectiveness` estimated by the preceding modules. 
+
+Populates the columns `operational_emissions_co2eq_g`.
 
 `operational_emissions_co2eq_g` is equal to `energy_usage_kwh` * `carbon_intensity` * 'power_usage_effectiveness'.
