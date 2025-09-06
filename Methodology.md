@@ -51,6 +51,7 @@ Populates the column `power_usage_effectiveness`.
 ### electricitymaps.AverageCarbonIntensity
 
 Adds average carbon intensity factors generated from [ElectricityMaps](https://www.electricitymaps.com/)' 2024 datasets.
+The [life-cycle](https://portal.electricitymaps.com/developer-hub/api/getting-started#emission-factors) emission factors are used.
 
 Populates the columns `carbon_intensity`.
 
