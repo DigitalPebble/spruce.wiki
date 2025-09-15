@@ -37,9 +37,13 @@ Populates the column `energy_usage_kwh`.
 
 ### boavizta.BoaviztAPI
 
-Provides an estimate of energy used for computation (EC2, OpenSearch, RDS) using the [BoaviztAPI](https://doc.api.boavizta.org/). 
+Provides an estimate of [final energy](https://www.eea.europa.eu/en/analysis/indicators/primary-and-final-energy-consumption) used for computation (EC2, OpenSearch, RDS) as well as the related embodied emissions using the [BoaviztAPI](https://doc.api.boavizta.org/). 
 
-Populates the column `energy_usage_kwh`.
+Populates the column `energy_usage_kwh` and `embodied_emissions_co2eq_g`.
+
+### boavizta.BoaviztAPIstatic
+
+Similar to the previous module but does not get the information from an instance of the BoaviztAPI but from a static file generated from it. This makes it simpler to use Spruce.
 
 ### ccf.PUE
 
